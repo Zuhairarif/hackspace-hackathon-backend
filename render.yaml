@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: hyperspace-backend
+    env: python
+    region: oregon  # Choose: oregon, frankfurt, singapore (closest to your users)
+    plan: free  # or starter ($7/month for better performance, no cold starts)
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: GEE_PROJECT_ID
+        sync: false  # Set manually in Render dashboard
+      - key: GEE_SERVICE_ACCOUNT
+        sync: false  # Set manually: your-service-account@project-id.iam.gserviceaccount.com
+      - key: GEE_PRIVATE_KEY_BASE64
+        sync: false  # Set manually: base64 encoded service account JSON
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8000"
+      - key: ALLOWED_ORIGINS
+        sync: false  # Set manually with your Vercel frontend URL
+    healthCheckPath: /health
